@@ -43,14 +43,10 @@ var gulp = require("gulp"), // подключаем Gulp
   plumber = require("gulp-plumber"), // модуль для отслеживания ошибок
   rigger = require("gulp-rigger"), // модуль для импорта содержимого одного файла в другой
   sourcemaps = require("gulp-sourcemaps"), // модуль для генерации карты исходных файлов
-  sass = require("gulp-sass"), // модуль для компиляции SASS (SCSS) в CSS
+  sass = require("./compile-sass"), // модуль для компиляции SASS (SCSS) в CSS
   autoprefixer = require("gulp-autoprefixer"), // модуль для автоматической установки автопрефиксов
   cleanCSS = require("gulp-clean-css"), // плагин для минимизации CSS
   uglify = require("gulp-uglify-es").default, // модуль для минимизации JavaScript
-  cache = require("gulp-cache"), // модуль для кэширования
-  imagemin = require("gulp-imagemin"), // плагин для сжатия PNG, JPEG, GIF и SVG изображений
-  jpegrecompress = require("imagemin-jpeg-recompress"), // плагин для сжатия jpeg
-  pngquant = require("imagemin-pngquant"), // плагин для сжатия png
   rimraf = require("gulp-rimraf"), // плагин для удаления файлов и каталогов
   rename = require("gulp-rename");
 
@@ -116,32 +112,12 @@ gulp.task("json:build", function() {
 gulp.task("image:build", function() {
   return gulp
     .src(path.src.img) // путь с исходниками картинок
-    .pipe(
-      cache(
-        imagemin([
-          // сжатие изображений
-          imagemin.gifsicle({ interlaced: true }),
-          jpegrecompress({
-            progressive: true,
-            max: 90,
-            min: 80
-          }),
-          pngquant(),
-          imagemin.svgo({ plugins: [{ removeViewBox: false }] })
-        ])
-      )
-    )
     .pipe(gulp.dest(path.build.img)); // выгрузка готовых файлов
 });
 
 // удаление каталога build
 gulp.task("clean:build", function() {
   return gulp.src(path.clean, { read: false }).pipe(rimraf());
-});
-
-// очистка кэша
-gulp.task("cache:clear", function() {
-  cache.clearAll();
 });
 
 // сборка

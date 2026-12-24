@@ -24,7 +24,6 @@
     "gulp-clean-css": "^4.0.0",
     "gulp-plumber": "^1.2.1",
     "gulp-rename": "^1.4.0",
-    "gulp-rigger": "^0.5.8",
     "gulp-rimraf": "^0.2.2",
     "gulp-sourcemaps": "^2.6.5",
     "gulp-uglify-es": "^2.0.0",

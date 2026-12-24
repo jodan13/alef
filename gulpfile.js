@@ -41,7 +41,7 @@ var config = {
 var gulp = require("gulp"), // подключаем Gulp
   webserver = require("browser-sync"), // сервер для работы и автоматического обновления страниц
   plumber = require("gulp-plumber"), // модуль для отслеживания ошибок
-  rigger = require("gulp-rigger"), // модуль для импорта содержимого одного файла в другой
+  includeLocal = require("./include-local"), // модуль для импорта содержимого одного файла в другой
   sourcemaps = require("gulp-sourcemaps"), // модуль для генерации карты исходных файлов
   sass = require("./compile-sass"), // модуль для компиляции SASS (SCSS) в CSS
   autoprefixer = require("gulp-autoprefixer"), // модуль для автоматической установки автопрефиксов
@@ -62,7 +62,7 @@ gulp.task("html:build", function() {
   return gulp
     .src(path.src.html) // выбор всех html файлов по указанному пути
     .pipe(plumber()) // отслеживание ошибок
-    .pipe(rigger()) // импорт вложений
+    .pipe(includeLocal()) // импорт вложений
     .pipe(gulp.dest(path.build.html)) // выкладывание готовых файлов
     .pipe(webserver.reload({ stream: true })); // перезагрузка сервера
 });
@@ -88,7 +88,7 @@ gulp.task("js:build", function() {
   return gulp
     .src(path.src.js) // получим файл main.js
     .pipe(plumber()) // для отслеживания ошибок
-    .pipe(rigger()) // импортируем все указанные файлы в main.js
+    .pipe(includeLocal()) // импортируем все указанные файлы в main.js
     .pipe(gulp.dest(path.build.js))
     .pipe(rename({ suffix: ".min" }))
     .pipe(sourcemaps.init()) //инициализируем sourcemap
